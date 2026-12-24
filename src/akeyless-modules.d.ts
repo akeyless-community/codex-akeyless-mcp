@@ -39,9 +39,5 @@ declare module 'akeyless' {
 }
 
 declare module 'akeyless-cloud-id' {
-  export function getCloudId(
-    provider: string,
-    param: string,
-    callback: (err: Error | undefined, res: string | undefined) => void,
-  ): void;
+  export function getCloudId(provider: string, param?: string): Promise<string>;
 }

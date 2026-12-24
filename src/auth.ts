@@ -34,31 +34,27 @@ function expiryFromAuthOutput(
   return now + ACCESS_KEY_DEFAULT_TTL_MS - marginMs;
 }
 
-function getCloudId(
+async function resolveCloudId(
   provider: NonNullable<AkeylessConfig['cloudProvider']>,
   explicitCloudId?: string,
 ): Promise<string> {
   if (explicitCloudId?.trim()) {
-    return Promise.resolve(explicitCloudId.trim());
+    return explicitCloudId.trim();
   }
 
-  return new Promise((resolve, reject) => {
-    akeylessCloudId.getCloudId(provider, '', (err, res) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      if (!res?.trim()) {
-        reject(
-          new Error(
-            `akeyless-cloud-id returned an empty cloud ID for provider "${provider}".`,
-          ),
-        );
-        return;
-      }
-      resolve(res.trim());
-    });
-  });
+  let res: string;
+  try {
+    res = await akeylessCloudId.getCloudId(provider, '');
+  } catch (err) {
+    throw err instanceof Error ? err : new Error(String(err));
+  }
+
+  if (!res?.trim()) {
+    throw new Error(
+      `akeyless-cloud-id returned an empty cloud ID for provider "${provider}".`,
+    );
+  }
+  return res.trim();
 }
 
 export async function authenticate(
@@ -107,7 +103,7 @@ export async function authenticate(
     case 'aws_iam':
     case 'azure_ad':
     case 'gcp': {
-      const cloudId = await getCloudId(config.accessType, config.cloudId);
+      const cloudId = await resolveCloudId(config.accessType, config.cloudId);
       authBody = {
         'access-id': config.accessId,
         'access-type': config.accessType,
