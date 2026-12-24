@@ -1,3 +1,4 @@
+import './webcrypto';
 import * as akeyless from 'akeyless';
 import * as akeylessCloudId from 'akeyless-cloud-id';
 import type { AkeylessConfig } from './types';
