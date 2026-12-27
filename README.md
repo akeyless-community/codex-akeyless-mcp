@@ -35,6 +35,14 @@ export AKEYLESS_AGENT_ID="codex-agent"
 
 See [`.env.example`](.env.example) for JWT, Universal Identity, cloud IAM, and token auth.
 
+With `azure_ad`, the identity comes from Azure's [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/javascript/sdk/authentication/credential-chains) chain, which reads the server process environment:
+
+- No `AZURE_*` variables: the VM's default managed identity.
+- `AZURE_CLIENT_ID` alone: managed identity requests select that user-assigned identity.
+- `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET`: that service principal is used instead, with no fallback to managed identity if it fails.
+
+Make sure the identity that results is the one your Akeyless auth method allows.
+
 ### 2. Connect Codex
 
 Add to `~/.codex/config.toml`:

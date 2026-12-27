@@ -1,6 +1,6 @@
 {
   "name": "@akeyless-community/codex-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Akeyless Agentic Runtime Authority (ARA) MCP server for OpenAI Codex — secretless database and cloud access, no CLI required",
   "license": "Apache-2.0",
   "author": "Akeyless Community",
@@ -42,11 +42,15 @@
   "publishConfig": {
     "access": "public"
   },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6",
+    "protobufjs": "^7.6.6"
+  },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
-    "akeyless": "^5.0.25",
-    "akeyless-cloud-id": "^1.0.0",
-    "zod": "^3.23.8"
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "akeyless": "^5.0.48",
+    "akeyless-cloud-id": "^2.6.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
